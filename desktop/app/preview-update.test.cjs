@@ -1,0 +1,13 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');const {previewInfo,previewFeedURL}=require('./preview-update.cjs');
+const base='https://github.com/BeezoH31/vcrp-connect/releases';
+const valid={channel:'manual-preview',version:'0.5.1',arch:'arm64',releasePage:base+'/tag/v0.5.1-arm64',url:base+'/download/v0.5.1-arm64/VCRP-Connect-0.5.1-macos-arm64.dmg',size:200,sha256:'a'.repeat(64)};
+test('architecture-specific preview feed',()=>{assert.equal(previewFeedURL('arm64'),'https://www.playvcrp.com/connect-updates/preview-macos-arm64.json');assert.throws(()=>previewFeedURL('bad'))});
+test('preview manifest yields exact official release page',()=>{assert.equal(previewInfo(valid,'arm64').releasePage,valid.releasePage)});
+test('reject cross-architecture preview',()=>{assert.equal(previewInfo(valid,'x64'),null)});
+test('reject arbitrary browser targets and query parameters',()=>{for(const releasePage of ['https://evil.example',valid.releasePage+'?redirect=bad',valid.releasePage.replace('github.com','github.com.evil.example')])assert.equal(previewInfo({...valid,releasePage},'arm64'),null)});
+test('reject mismatched asset, channel, version and digest',()=>{for(const bad of [{url:valid.url+'.zip'},{channel:'signed'},{version:'0.05.1'},{sha256:'bad'},{size:0}])assert.equal(previewInfo({...valid,...bad},'arm64'),null)});
+const {desktop}=require('./desktop.cjs');const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+function setup(t,raw){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'connect-preview-'));t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));const opened=[],calls=[];const arch=process.arch;const adjusted={...raw,arch,releasePage:raw.releasePage?.replaceAll('arm64',arch),url:raw.url?.replaceAll('arm64',arch)};const d=desktop({platform:'darwin',app:{getPath:()=>dir,getVersion:()=> '0.5.0'},net:{fetch:async u=>{calls.push(u);return {ok:true,json:async()=>adjusted}}},send(){},openExternal:async u=>opened.push(u)});return {d,opened,calls,adjusted}}
+test('manual channel checks and opens only verified-format release page',async t=>{const {d,opened,calls,adjusted}=setup(t,valid);await d.action('check-update');assert.equal(d.snapshot().updates.state,'preview');assert.deepEqual(calls,[previewFeedURL(process.arch)]);await d.action('download-update');assert.deepEqual(opened,[adjusted.releasePage]);await d.action('install-update');assert.equal(opened.length,1)});
+test('invalid manifest never opens browser',async t=>{const {d,opened}=setup(t,{...valid,releasePage:'https://evil.example'});await d.action('check-update');assert.equal(d.snapshot().updates.state,'unavailable');await d.action('download-update');assert.deepEqual(opened,[])});

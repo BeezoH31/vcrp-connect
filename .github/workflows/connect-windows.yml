@@ -1,0 +1,125 @@
+name: VCRP Connect Windows Preview
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish unsigned preview after successful installer smoke test
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: connect-windows-preview
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Test and package Windows x64
+        id: version
+        working-directory: desktop/app
+        shell: pwsh
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = node -p "require('./package.json').version"
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})\.(0|[1-9][0-9]{0,4})$') { throw 'Invalid version' }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'Dependency install failed' }
+          npm test
+          if ($LASTEXITCODE -ne 0) { throw 'Tests failed' }
+          node build-windows.mjs "$env:RUNNER_TEMP/connect-build"
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
+      - name: Build installation wizard and portable archive
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = "$env:RUNNER_TEMP/connect-build/VCRP Connect-win32-x64"
+          $out = "$env:GITHUB_WORKSPACE/release-out"
+          New-Item -ItemType Directory -Path $out | Out-Null
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path -LiteralPath $iscc)) { throw 'Inno Setup compiler not found' }
+          & $iscc "/DBuildVersion=$env:VERSION" "/DAppSource=$src" "/DReleaseOutput=$out" "$env:GITHUB_WORKSPACE/desktop/windows/setup.iss"
+          if ($LASTEXITCODE -ne 0) { throw 'Installer build failed' }
+          $stage = "$env:RUNNER_TEMP/portable-stage"
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          Copy-Item -LiteralPath $src -Destination "$stage/VCRP Connect" -Recurse
+          Compress-Archive -LiteralPath "$stage/VCRP Connect" -DestinationPath "$out/VCRP-Connect-$env:VERSION-windows-x64.zip" -CompressionLevel Optimal
+          $setup = "$out/VCRP-Connect-$env:VERSION-windows-x64-Setup.exe"
+          if (!(Test-Path -LiteralPath $setup)) { throw 'Installer missing' }
+          foreach ($file in (Get-ChildItem -LiteralPath $out -File)) {
+            $digest = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$digest  $($file.Name)" | Set-Content -LiteralPath ($file.FullName + '.sha256') -Encoding ascii
+          }
+      - name: Install, launch and uninstall on Windows
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = "$env:GITHUB_WORKSPACE/release-out/VCRP-Connect-$env:VERSION-windows-x64-Setup.exe"
+          $installDir = "$env:LOCALAPPDATA\Programs\VCRP Connect"
+          if (Test-Path -LiteralPath $installDir) { throw 'Unexpected existing installation on runner' }
+          $p = Start-Process -FilePath $setup -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Installer failed: $($p.ExitCode)" }
+          try {
+            & "$env:GITHUB_WORKSPACE/desktop/windows/smoke.ps1" -Exe "$installDir\VCRP Connect.exe"
+          } finally {
+            $uninstaller = "$installDir\unins000.exe"
+            if (Test-Path -LiteralPath $uninstaller) {
+              $u = Start-Process -FilePath $uninstaller -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+              if ($u.ExitCode -ne 0) { throw "Uninstall failed: $($u.ExitCode)" }
+            } else { throw 'Uninstaller missing' }
+          }
+          if (Test-Path -LiteralPath "$installDir\VCRP Connect.exe") { throw 'Uninstall left executable' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: connect-windows-x64
+          path: release-out/*
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    if: ${{ inputs.publish && github.repository == 'BeezoH31/vcrp-connect' && github.ref_name == github.event.repository.default_branch }}
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: connect-windows-x64
+          path: release-out
+      - name: Verify checksums and publish immutable-version preview
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = "v$env:VERSION-windows-x64"
+          $assets = @()
+          foreach ($name in @("VCRP-Connect-$env:VERSION-windows-x64.zip", "VCRP-Connect-$env:VERSION-windows-x64-Setup.exe")) {
+            $f = Join-Path 'release-out' $name
+            $sha = "$f.sha256"
+            $actual = (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ((Get-Content -LiteralPath $sha -Raw).Trim() -ne "$actual  $name") { throw 'Artifact checksum mismatch' }
+            $assets += @($f,$sha)
+          }
+          $existing = gh release view $tag --repo $env:GITHUB_REPOSITORY --json tagName 2>$null
+          if ($LASTEXITCODE -eq 0) { throw 'Release already exists; refusing overwrite' }
+          gh release create $tag @assets --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --prerelease --latest=false --title "VCRP Connect $env:VERSION Windows x64 preview" --notes 'Unsigned Windows development preview. Automated installation, launch and uninstall smoke test passed. Manual Discord login, notifications and navigation still require member testing. SmartScreen may warn. SHA-256 checksums included. Updates require manual installation.'
+          if ($LASTEXITCODE -ne 0) { throw 'Release publishing failed' }

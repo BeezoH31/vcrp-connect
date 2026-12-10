@@ -1,0 +1,2 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('connect',Object.freeze({select:key=>ipcRenderer.send('connect:select',key),action:name=>ipcRenderer.send('connect:action',name),settings:()=>ipcRenderer.send('connect:settings'),pref:(key,value)=>ipcRenderer.send('connect:pref',key,value),desktopAction:name=>ipcRenderer.send('connect:desktop-action',name),subscribe:cb=>{if(typeof cb!=='function')return;ipcRenderer.on('connect:state',(_e,value)=>cb(value));ipcRenderer.send('connect:ready')}}));
