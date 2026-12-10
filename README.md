@@ -1,1 +1,97 @@
-# vcrp-connect
+<div align="center">
+  <img src="desktop/app/logo.png" width="144" alt="Vice City Roleplay logo" />
+  <h1>VCRP Connect</h1>
+  <p><strong>One community. One application.</strong></p>
+  <p>The official companion for Vice City Roleplay — a GTA VI console roleplay community.</p>
+  <p>
+    <a href="https://www.playvcrp.com/downloads"><strong>Download Centre</strong></a> &nbsp;·&nbsp;
+    <a href="https://www.playvcrp.com">Headquarters</a> &nbsp;·&nbsp;
+    <a href="https://github.com/BeezoH31/vcrp-connect/releases">All releases</a>
+  </p>
+  <p>
+    <img alt="Development preview" src="https://img.shields.io/badge/channel-development%20preview-c13c87" />
+    <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple%20Silicon-30323a?logo=apple" />
+    <img alt="Windows" src="https://img.shields.io/badge/Windows-x64-2876c7" />
+    <img alt="Electron" src="https://img.shields.io/badge/Electron-desktop-47848f?logo=electron" />
+  </p>
+</div>
+
+---
+
+## Your entire VCRP network, connected
+
+VCRP Connect brings our community websites into a single desktop experience. Use your existing Discord identity, switch between services and keep track of community activity without juggling browser tabs.
+
+| Service | What it connects you to |
+| :--- | :--- |
+| [Headquarters](https://www.playvcrp.com) | Community, applications, announcements and member services |
+| [CAD / MDT](https://cad.playvcrp.com) | Character management and public safety systems |
+| [Vice City National Bank](https://bank.playvcrp.com) | In-character banking, business and economy services |
+
+## Download VCRP Connect
+
+**Current desktop preview: v0.5.0.** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
+
+| Platform | Download | Status |
+| :--- | :--- | :--- |
+| macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.5.0-arm64/VCRP-Connect-0.5.0-macos-arm64.dmg) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.5.0-arm64) | Development preview · non-notarized |
+| Windows · x64 | [Setup EXE](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.5.0-windows-x64/VCRP-Connect-0.5.0-windows-x64-Setup.exe) · [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.5.0-windows-x64/VCRP-Connect-0.5.0-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.5.0-windows-x64) | Development preview · unsigned |
+| macOS · Intel | Not yet published | Planned |
+| iPhone / iPad | Home Screen web app | Planned |
+| Android | Mobile web app | Planned |
+
+> [!IMPORTANT]
+> These are development previews, not signed and notarized public production releases. macOS or Windows may block or warn about them. Do not disable operating system security protections. Use only the official release links and report installation problems through VCRP support. Windows has automated install/launch/uninstall testing; real member testing is still needed.
+
+### Installation
+
+**macOS (Apple Silicon):** Download the DMG, open it and move VCRP Connect into Applications. Launch it normally if permitted by macOS.
+
+**Windows (x64):** Download the setup EXE, run the installer if permitted by Windows, and open VCRP Connect from the Start Menu. Alternatively, extract the complete portable ZIP and launch `VCRP Connect.exe` from the extracted folder.
+
+**First launch:** Sign in with Discord when prompted. Existing membership and department permissions still apply. No separate Connect account is needed.
+
+SHA-256 checksum files are included with the [official releases](https://github.com/BeezoH31/vcrp-connect/releases). Checksums help verify file integrity; they are not a substitute for publisher signing.
+
+## Desktop features
+
+- Unified navigation across HQ, CAD / MDT and VCNB.
+- Shared Discord authentication and persistent local sessions.
+- Native notification support, sidebar badges and notification preferences.
+- Service reachability indicators and a dedicated settings centre.
+- Dark, light and system appearance for the desktop shell.
+- Launch at login, menu bar / system tray controls and keyboard shortcuts.
+- Branded startup screen and loading transitions.
+- Architecture-specific update checks and official release links.
+
+Background CAD and Bank notifications require opening their signed-in services during the session. Availability and behavior can vary by platform; Windows member testing is pending.
+
+## Updates
+
+Website changes to HQ, CAD and Economy appear in Connect without reinstalling the desktop client. A new installer is needed only when the Connect desktop application itself changes.
+
+Use **Settings → Check for Updates** to find a newer application release. Preview updates currently require manual installation from the official release page. Silent installation and paid code signing are not enabled for these builds.
+
+## Project structure
+
+```text
+.github/workflows/    Automated Windows builds and release publishing
+desktop/app/          Shared Electron desktop client and automated tests
+desktop/windows/      Windows installation and smoke-test tooling
+```
+
+This repository contains the public desktop client and release tooling. The production website code, databases and private infrastructure are managed separately.
+
+## Support & feedback
+
+Visit [VCRP Headquarters](https://www.playvcrp.com) for community information and support access. For a desktop bug, include your operating system, Connect version, reproduction steps and any non-sensitive error message. Never share Discord tokens, passwords, private records or session data in public reports.
+
+VCRP is an independent roleplay community and is not affiliated with Rockstar Games or Take-Two Interactive. Connect is a companion to our console roleplay network, not a PC game client or FiveM server.
+
+---
+
+<div align="center">
+  <strong>VICE CITY ROLEPLAY</strong><br />
+  <a href="https://www.playvcrp.com">playvcrp.com</a> &nbsp;·&nbsp;
+  <a href="https://www.playvcrp.com/downloads">Download Connect</a>
+</div>
