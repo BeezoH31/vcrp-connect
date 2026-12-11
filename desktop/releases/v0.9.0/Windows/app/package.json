@@ -1,0 +1,13 @@
+{
+  "name": "vcrp-connect",
+  "productName": "VCRP Connect",
+  "version": "0.9.0",
+  "description": "Official Vice City Roleplay desktop companion",
+  "main": "main.cjs",
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0"
+  },
+  "author": "Vice City Roleplay",
+  "homepage": "https://www.playvcrp.com"
+}

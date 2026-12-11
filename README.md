@@ -115,6 +115,15 @@ desktop/windows/      Windows installation and smoke-test tooling
 
 This repository contains the public desktop client and release tooling. The production website code, databases and private infrastructure are managed separately.
 
+## v0.9.0 desktop release source
+
+| Platform | Source |
+| :--- | :--- |
+| macOS | [Apple Silicon source](desktop/releases/v0.9.0/macOS/app) |
+| Windows | [Windows x64 source](desktop/releases/v0.9.0/Windows/app) |
+
+Platform-specific application code, branding assets and regression tests.
+
 ## Support & feedback
 
 Visit [VCRP Headquarters](https://www.playvcrp.com) for community information and support access. For a desktop bug, include your operating system, Connect version, reproduction steps and any non-sensitive error message. Never share Discord tokens, passwords, private records or session data in public reports.
