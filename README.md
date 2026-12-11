@@ -20,7 +20,7 @@
 
 ## Your entire VCRP network, connected
 
-VCRP Connect brings our community websites into a single desktop experience. Use your existing Discord identity, switch between services and keep track of community activity without juggling browser tabs.
+VCRP Connect brings our community websites into a unified desktop and mobile experience. Use your existing Discord identity, switch between services and keep track of community activity without juggling browser tabs.
 
 | Service | What it connects you to |
 | :--- | :--- |
@@ -30,14 +30,14 @@ VCRP Connect brings our community websites into a single desktop experience. Use
 
 ## Download VCRP Connect
 
-**Current desktop preview: v0.5.0.** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
+**Current desktop preview: v0.6.1** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
 
 | Platform | Download | Status |
 | :--- | :--- | :--- |
-| macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.5.0-arm64/VCRP-Connect-0.5.0-macos-arm64.dmg) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.5.0-arm64) | Development preview · non-notarized |
-| Windows · x64 | [Setup EXE](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.5.0-windows-x64/VCRP-Connect-0.5.0-windows-x64-Setup.exe) · [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.5.0-windows-x64/VCRP-Connect-0.5.0-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.5.0-windows-x64) | Development preview · unsigned |
+| macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.6.1-arm64/VCRP-Connect-0.6.1-macos-arm64.dmg) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.6.1-arm64) | Development preview · non-notarized |
+| Windows · x64 | [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.6.1-windows-x64/VCRP-Connect-0.6.1-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.6.1-windows-x64) | Development preview · unsigned |
 | macOS · Intel | Not yet published | Planned |
-| iPhone / iPad | Home Screen web app | Planned |
+| iPhone / iPad | [Open Connect Mobile v0.6.0](https://www.playvcrp.com/connect/) | iPhone available · iPad unverified |
 | Android | Mobile web app | Planned |
 
 > [!IMPORTANT]
@@ -52,6 +52,15 @@ VCRP Connect brings our community websites into a single desktop experience. Use
 **First launch:** Sign in with Discord when prompted. Existing membership and department permissions still apply. No separate Connect account is needed.
 
 SHA-256 checksum files are included with the [official releases](https://github.com/BeezoH31/vcrp-connect/releases). Checksums help verify file integrity; they are not a substitute for publisher signing.
+
+## Mobile features
+
+- Unified HQ, CAD and Bank notification centre.
+- Automatic background push notifications.
+- Individual service filters and activity counts.
+- Private notification preferences.
+- Discord network authentication.
+- iPhone Home Screen installation.
 
 ## Desktop features
 
