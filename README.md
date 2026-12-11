@@ -9,9 +9,11 @@
     <a href="https://github.com/BeezoH31/vcrp-connect/releases">All releases</a>
   </p>
   <p>
+    <img alt="Version" src="https://img.shields.io/badge/version-v0.9.0-a855f7" />
     <img alt="Development preview" src="https://img.shields.io/badge/channel-development%20preview-c13c87" />
     <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple%20Silicon-30323a?logo=apple" />
     <img alt="Windows" src="https://img.shields.io/badge/Windows-x64-2876c7" />
+    <img alt="Mobile" src="https://img.shields.io/badge/Mobile-Connect-a855f7" />
     <img alt="Electron" src="https://img.shields.io/badge/Electron-desktop-47848f?logo=electron" />
   </p>
 </div>
@@ -28,26 +30,47 @@ VCRP Connect brings our community websites into a unified desktop and mobile exp
 | [CAD / MDT](https://cad.playvcrp.com) | Character management and public safety systems |
 | [Vice City National Bank](https://bank.playvcrp.com) | In-character banking, business and economy services |
 
+| [VCRP Marketplace](https://marketplace.playvcrp.com) | Vehicles, goods, services and character listings |
+
+## Introducing Marketplace
+
+> [!NOTE]
+> **VCRP Connect v0.9.0 — Four systems. One application.**
+
+- Dedicated Marketplace navigation.
+- Shared Discord network authentication.
+- Updated desktop and mobile dashboards.
+- Purple Marketplace branding.
+- Marketplace financial transactions remain locked during development.
+
 ## Download VCRP Connect
 
-**Current desktop preview: v0.6.1** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
+<div align="center">
+
+<a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-arm64"><img src="https://img.shields.io/badge/Download-macOS-30323a?style=for-the-badge&logo=apple" alt="macOS" /></a>
+<a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-windows-x64"><img src="https://img.shields.io/badge/Download-Windows-2876c7?style=for-the-badge" alt="Windows" /></a>
+<a href="https://www.playvcrp.com/connect/"><img src="https://img.shields.io/badge/Open-Mobile-a855f7?style=for-the-badge" alt="Mobile" /></a>
+
+</div>
+
+**Current desktop preview: v0.9.0** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
 
 | Platform | Download | Status |
 | :--- | :--- | :--- |
-| macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.6.1-arm64/VCRP-Connect-0.6.1-macos-arm64.dmg) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.6.1-arm64) | Development preview · non-notarized |
-| Windows · x64 | [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.6.1-windows-x64/VCRP-Connect-0.6.1-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.6.1-windows-x64) | Development preview · unsigned |
+| macOS · Apple Silicon (M-series) | [ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-arm64/VCRP-Connect-0.9.0-macos-arm64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-arm64) | Development preview · non-notarized |
+| Windows · x64 | [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-windows-x64/VCRP-Connect-0.9.0-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-windows-x64) | Development preview · unsigned |
 | macOS · Intel | Not yet published | Planned |
-| iPhone / iPad | [Open Connect Mobile v0.6.0](https://www.playvcrp.com/connect/) | iPhone available · iPad unverified |
+| iPhone / iPad | [Open Connect Mobile v0.9.0](https://www.playvcrp.com/connect/) | iPhone available · iPad unverified |
 | Android | Mobile web app | Planned |
 
 > [!IMPORTANT]
-> These are development previews, not signed and notarized public production releases. macOS or Windows may block or warn about them. Do not disable operating system security protections. Use only the official release links and report installation problems through VCRP support. Windows has automated install/launch/uninstall testing; real member testing is still needed.
+> These are development previews, not signed and notarized public production releases. macOS or Windows may block or warn about them. Do not disable operating system security protections. Use only the official release links and report installation problems through VCRP support. Both v0.9.0 desktop packages passed automated navigation tests. Runtime testing remains required.
 
 ### Installation
 
-**macOS (Apple Silicon):** Download the DMG, open it and move VCRP Connect into Applications. Launch it normally if permitted by macOS.
+**macOS (Apple Silicon):** Download and extract the ZIP, then move VCRP Connect into Applications. Launch it normally if permitted by macOS.
 
-**Windows (x64):** Download the setup EXE, run the installer if permitted by Windows, and open VCRP Connect from the Start Menu. Alternatively, extract the complete portable ZIP and launch `VCRP Connect.exe` from the extracted folder.
+**Windows (x64):** Download and extract the complete portable ZIP and launch `VCRP Connect.exe` from the extracted folder.
 
 **First launch:** Sign in with Discord when prompted. Existing membership and department permissions still apply. No separate Connect account is needed.
 
@@ -55,6 +78,7 @@ SHA-256 checksum files are included with the [official releases](https://github.
 
 ## Mobile features
 
+- Four-service navigation, including Marketplace.
 - Unified HQ, CAD and Bank notification centre.
 - Automatic background push notifications.
 - Individual service filters and activity counts.
@@ -64,7 +88,7 @@ SHA-256 checksum files are included with the [official releases](https://github.
 
 ## Desktop features
 
-- Unified navigation across HQ, CAD / MDT and VCNB.
+- Unified navigation across HQ, CAD / MDT, VCNB and Marketplace.
 - Shared Discord authentication and persistent local sessions.
 - Native notification support, sidebar badges and notification preferences.
 - Service reachability indicators and a dedicated settings centre.
@@ -73,11 +97,11 @@ SHA-256 checksum files are included with the [official releases](https://github.
 - Branded startup screen and loading transitions.
 - Architecture-specific update checks and official release links.
 
-Background CAD and Bank notifications require opening their signed-in services during the session. Availability and behavior can vary by platform; Windows member testing is pending.
+Marketplace notifications are not yet supported. Background CAD and Bank notifications require opening their signed-in services during the session. Availability and behavior can vary by platform; Windows member testing is pending.
 
 ## Updates
 
-Website changes to HQ, CAD and Economy appear in Connect without reinstalling the desktop client. A new installer is needed only when the Connect desktop application itself changes.
+Website changes to HQ, CAD, Economy and Marketplace appear in Connect without reinstalling the desktop client. A new installer is needed only when the Connect desktop application itself changes.
 
 Use **Settings → Check for Updates** to find a newer application release. Preview updates currently require manual installation from the official release page. Silent installation and paid code signing are not enabled for these builds.
 
