@@ -57,7 +57,7 @@ VCRP Connect brings our community websites into a unified desktop and mobile exp
 
 | Platform | Download | Status |
 | :--- | :--- | :--- |
-| macOS · Apple Silicon (M-series) | [ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-arm64/VCRP-Connect-0.9.0-macos-arm64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-arm64) | Development preview · non-notarized |
+| macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-arm64/VCRP-Connect-0.9.0-macos-arm64.dmg) · [ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-arm64/VCRP-Connect-0.9.0-macos-arm64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-arm64) | Development preview · non-notarized |
 | Windows · x64 | [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-windows-x64/VCRP-Connect-0.9.0-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-windows-x64) | Development preview · unsigned |
 | macOS · Intel | Not yet published | Planned |
 | iPhone / iPad | [Open Connect Mobile v0.9.0](https://www.playvcrp.com/connect/) | iPhone available · iPad unverified |
@@ -68,7 +68,7 @@ VCRP Connect brings our community websites into a unified desktop and mobile exp
 
 ### Installation
 
-**macOS (Apple Silicon):** Download and extract the ZIP, then move VCRP Connect into Applications. Launch it normally if permitted by macOS.
+**macOS (Apple Silicon):** Download the DMG and move VCRP Connect into Applications. Alternatively, extract the ZIP and move the application into Applications. Launch it normally if permitted by macOS.
 
 **Windows (x64):** Download and extract the complete portable ZIP and launch `VCRP Connect.exe` from the extracted folder.
 
