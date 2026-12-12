@@ -34,7 +34,7 @@ VCRP Connect brings our community websites into a unified desktop and mobile exp
 
 | [Business Centre](https://business.playvcrp.com) | Business management, employment, payroll and commercial operations |
 
-## Connect v0.10.2 — macOS preview
+## Connect v0.10.2 — desktop preview
 
 - Five integrated VCRP websites.
 - Searchable and collapsible service library.
@@ -43,7 +43,7 @@ VCRP Connect brings our community websites into a unified desktop and mobile exp
 - Updated application branding and layout.
 - Existing Discord authentication and sessions preserved.
 
-Windows v0.10.2 is pending native build and testing.
+Windows v0.10.2 passed automated installation, launch and uninstall testing in GitHub Actions. Manual member testing remains pending.
 
 ## Introducing Marketplace
 
@@ -61,29 +61,29 @@ Windows v0.10.2 is pending native build and testing.
 <div align="center">
 
 <a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.10.2-arm64"><img src="https://img.shields.io/badge/Download-macOS-30323a?style=for-the-badge&logo=apple" alt="macOS" /></a>
-<a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-windows-x64"><img src="https://img.shields.io/badge/Download-Windows-2876c7?style=for-the-badge" alt="Windows" /></a>
+<a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.10.2-windows-x64"><img src="https://img.shields.io/badge/Download-Windows-2876c7?style=for-the-badge" alt="Windows" /></a>
 <a href="https://www.playvcrp.com/connect/"><img src="https://img.shields.io/badge/Open-Mobile-a855f7?style=for-the-badge" alt="Mobile" /></a>
 
 </div>
 
-**Current macOS preview: v0.10.2; Windows: v0.9.0** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
+**Current desktop preview: v0.10.2** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
 
 | Platform | Download | Status |
 | :--- | :--- | :--- |
 | macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.10.2-arm64/VCRP-Connect-0.10.2-macos-arm64.dmg) · [ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.10.2-arm64/VCRP-Connect-0.10.2-macos-arm64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.10.2-arm64) | Development preview · non-notarized |
-| Windows · x64 | [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-windows-x64/VCRP-Connect-0.9.0-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-windows-x64) | Development preview · unsigned |
+| Windows · x64 | [Setup EXE](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.10.2-windows-x64/VCRP-Connect-0.10.2-windows-x64-Setup.exe) · [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.10.2-windows-x64/VCRP-Connect-0.10.2-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.10.2-windows-x64) | Development preview · unsigned |
 | macOS · Intel | Not yet published | Planned |
 | iPhone / iPad | [Open Connect Mobile v0.9.0](https://www.playvcrp.com/connect/) | iPhone available · iPad unverified |
 | Android | Mobile web app | Planned |
 
 > [!IMPORTANT]
-> These are development previews, not signed and notarized public production releases. macOS or Windows may block or warn about them. Do not disable operating system security protections. Use only the official release links and report installation problems through VCRP support. Both v0.9.0 desktop packages passed automated navigation tests. Runtime testing remains required.
+> These are development previews, not signed and notarized public production releases. macOS or Windows may block or warn about them. Do not disable operating system security protections. Use only the official release links and report installation problems through VCRP support. Both v0.10.2 desktop packages passed automated source tests. Windows installation smoke testing passed; manual Windows member testing remains pending.
 
 ### Installation
 
 **macOS (Apple Silicon):** Download the DMG and move VCRP Connect into Applications. Alternatively, extract the ZIP and move the application into Applications. Launch it normally if permitted by macOS.
 
-**Windows (x64):** Download and extract the complete portable ZIP and launch `VCRP Connect.exe` from the extracted folder.
+**Windows (x64):** Use the unsigned installation wizard or extract the complete portable ZIP and launch `VCRP Connect.exe` from the extracted folder.
 
 **First launch:** Sign in with Discord when prompted. Existing membership and department permissions still apply. No separate Connect account is needed.
 
@@ -101,7 +101,7 @@ SHA-256 checksum files are included with the [official releases](https://github.
 
 ## Desktop features
 
-- Unified navigation across HQ, CAD / MDT, VCNB and Marketplace.
+- Unified navigation across HQ, CAD / MDT, VCNB, Marketplace and Business Centre.
 - Shared Discord authentication and persistent local sessions.
 - Native notification support, sidebar badges and notification preferences.
 - Service reachability indicators and a dedicated settings centre.
@@ -114,7 +114,7 @@ Marketplace notifications are not yet supported. Background CAD and Bank notific
 
 ## Updates
 
-Website changes to HQ, CAD, Economy and Marketplace appear in Connect without reinstalling the desktop client. A new installer is needed only when the Connect desktop application itself changes.
+Website changes to HQ, CAD, Economy, Marketplace and Business Centre appear in Connect without reinstalling the desktop client. A new installer is needed only when the Connect desktop application itself changes.
 
 Use **Settings → Check for Updates** to find a newer application release. Preview updates currently require manual installation from the official release page. Silent installation and paid code signing are not enabled for these builds.
 
@@ -133,7 +133,7 @@ This repository contains the public desktop client and release tooling. The prod
 | Platform | Source |
 | :--- | :--- |
 | macOS | [Apple Silicon source](desktop/releases/v0.10.2/macOS/app) |
-| Windows | [Windows x64 source](desktop/releases/v0.9.0/Windows/app) |
+| Windows | [Windows x64 source](desktop/app) |
 
 Platform-specific application code, branding assets and regression tests.
 
