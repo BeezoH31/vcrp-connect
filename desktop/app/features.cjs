@@ -1,7 +1,7 @@
 'use strict';
 const KEYS=['hq','cad','bank'];
 const LABELS={hq:'Headquarters',cad:'CAD / MDT',bank:'VCNB Economy'};
-const DEFAULTS=Object.freeze({desktop:false,hq:true,cad:true,bank:true,updates:true,launchAtLogin:false,menuBar:false,background:true,appearance:'system'});
+const DEFAULTS=Object.freeze({desktop:false,hq:true,cad:true,bank:true,updates:true,launchAtLogin:false,menuBar:false,background:true,focusMode:false,appearance:'system'});
 function preferences(raw){return Object.fromEntries(Object.keys(DEFAULTS).map(k=>[k,k==='appearance'?(['system','dark','light'].includes(raw?.[k])?raw[k]:'system'):typeof raw?.[k]==='boolean'?raw[k]:DEFAULTS[k]]));}
 function cleanFeed(raw){
  if(!raw||typeof raw.scope!=='string'||!raw.scope||raw.scope.length>160||!Array.isArray(raw.ids)||raw.ids.length>200)return null;

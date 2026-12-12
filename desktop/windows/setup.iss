@@ -25,6 +25,7 @@ OutputBaseFilename=VCRP-Connect-{#BuildVersion}-windows-x64-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\app\connect.ico
 UninstallDisplayIcon={app}\VCRP Connect.exe
 CloseApplications=yes
 RestartApplications=no

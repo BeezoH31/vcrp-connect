@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict');const {runInNewContext}=require('node:vm');
 const {preferences,transition,healthStatus,newer,releaseInfo}=require('./features.cjs');const {probeCode}=require('./probe.cjs');
-test('preferences validate only known booleans and default to private notifications off',()=>{assert.deepEqual(preferences({desktop:'true',bank:false,extra:true}),{desktop:false,hq:true,cad:true,bank:false,updates:true,launchAtLogin:false,menuBar:false,background:true,appearance:'system'})});
+test('preferences validate only known booleans and default to private notifications off',()=>{assert.deepEqual(preferences({desktop:'true',bank:false,extra:true}),{desktop:false,hq:true,cad:true,bank:false,updates:true,launchAtLogin:false,menuBar:false,background:true,focusMode:false,appearance:'system'})});
 test('first notification read is silent but reports unread count',()=>{const a=transition(null,{scope:'one',ids:['a','b']});assert.equal(a.count,2);assert.equal(a.fresh,0)});
 test('new items notify once; re-marking unread does not repeat alert',()=>{let a=transition(null,{scope:'one',ids:['a']});a=transition(a,{scope:'one',ids:['b']});assert.equal(a.fresh,1);a=transition(a,{scope:'one',ids:['a','b']});assert.equal(a.fresh,0);assert.equal(a.count,2)});
 test('identity or selected character change resets notification baseline',()=>{const a=transition(null,{scope:'one',ids:['a']});const b=transition(a,{scope:'two',ids:['b']});assert.equal(b.fresh,0);assert.equal(b.count,1);assert.deepEqual(b.seen,['b'])});
