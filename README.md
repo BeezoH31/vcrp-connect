@@ -1,3 +1,17 @@
+<!-- VCRP-011-RELEASE -->
+## Current desktop release — v0.11.0
+
+Government & Treasury is now integrated into VCRP Connect.
+
+- [macOS Apple Silicon](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.11.0-arm64)
+- [Windows x64](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.11.0-windows-x64)
+- [Official Download Centre](https://www.playvcrp.com/downloads)
+
+Development preview. macOS is ad-hoc signed and not notarized.
+Windows packages remain unsigned.
+
+---
+
 <div align="center">
   <img src="desktop/app/logo.png" width="144" alt="Vice City Roleplay logo" />
   <h1>VCRP Connect</h1>
