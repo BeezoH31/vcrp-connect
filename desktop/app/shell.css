@@ -56,3 +56,5 @@ html.focus-mode body aside{display:none}html.focus-mode body header,html.focus-m
 /* Layout guardrails: retain fixed native-view geometry. */
 html body nav button[hidden],html body nav details[hidden]{display:none!important}
 html body nav button>span:nth-child(2){min-width:0;flex:1}html body nav button b,html body nav button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}html body nav button.selected{position:relative}html body .nav-search svg{width:15px;height:15px}html body #focus-button svg{width:17px;height:17px}html body #focus-button span{display:inline}html body .bottom .settings-button{margin-bottom:3px}html body .bottom small{margin-top:3px}html body .bottom p{display:none}
+
+html body .symbol.government{color:#c5a059;background:#c5a05926}

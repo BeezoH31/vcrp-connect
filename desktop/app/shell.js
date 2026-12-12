@@ -1,5 +1,5 @@
 'use strict';
-const names={hq:'Headquarters',cad:'CAD / MDT',bank:'VCNB Economy',marketplace:'Marketplace',business:'Business Centre'};
+const names={hq:'Headquarters',cad:'CAD / MDT',bank:'VCNB Economy',marketplace:'Marketplace',business:'Business Centre',government:'Government & Treasury'};
 const healthLabels={reachable:'Reachable',restricted:'Access restricted',limited:'Rate limited',unavailable:'Unavailable',unknown:'Checking…'};
 const feedLabels={ready:'Current',signin:'Sign in required',inactive:'Select an account or open service',unavailable:'Feed unavailable','last-checked':'Last checked','not-checked':'Not checked'};
 for(const el of document.querySelectorAll('[data-service]'))el.addEventListener('click',()=>window.connect.select(el.dataset.service));
