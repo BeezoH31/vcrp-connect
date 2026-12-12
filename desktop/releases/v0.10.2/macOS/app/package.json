@@ -1,0 +1,7 @@
+{
+  "name": "vcrp-connect",
+  "productName": "VCRP Connect",
+  "version": "0.10.2",
+  "description": "Vice City Roleplay desktop client",
+  "main": "main.cjs"
+}

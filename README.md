@@ -9,7 +9,7 @@
     <a href="https://github.com/BeezoH31/vcrp-connect/releases">All releases</a>
   </p>
   <p>
-    <img alt="Version" src="https://img.shields.io/badge/version-v0.9.0-a855f7" />
+    <img alt="Version" src="https://img.shields.io/badge/version-v0.10.2-a855f7" />
     <img alt="Development preview" src="https://img.shields.io/badge/channel-development%20preview-c13c87" />
     <img alt="macOS" src="https://img.shields.io/badge/macOS-Apple%20Silicon-30323a?logo=apple" />
     <img alt="Windows" src="https://img.shields.io/badge/Windows-x64-2876c7" />
@@ -28,9 +28,22 @@ VCRP Connect brings our community websites into a unified desktop and mobile exp
 | :--- | :--- |
 | [Headquarters](https://www.playvcrp.com) | Community, applications, announcements and member services |
 | [CAD / MDT](https://cad.playvcrp.com) | Character management and public safety systems |
-| [Vice City National Bank](https://bank.playvcrp.com) | In-character banking, business and economy services |
+| [Vice City National Bank](https://bank.playvcrp.com) | In-character personal banking and economy services |
 
 | [VCRP Marketplace](https://marketplace.playvcrp.com) | Vehicles, goods, services and character listings |
+
+| [Business Centre](https://business.playvcrp.com) | Business management, employment, payroll and commercial operations |
+
+## Connect v0.10.2 — macOS preview
+
+- Five integrated VCRP websites.
+- Searchable and collapsible service library.
+- Focus Mode to hide and restore the sidebar without reloading.
+- Command + Shift + F keyboard shortcut.
+- Updated application branding and layout.
+- Existing Discord authentication and sessions preserved.
+
+Windows v0.10.2 is pending native build and testing.
 
 ## Introducing Marketplace
 
@@ -47,17 +60,17 @@ VCRP Connect brings our community websites into a unified desktop and mobile exp
 
 <div align="center">
 
-<a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-arm64"><img src="https://img.shields.io/badge/Download-macOS-30323a?style=for-the-badge&logo=apple" alt="macOS" /></a>
+<a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.10.2-arm64"><img src="https://img.shields.io/badge/Download-macOS-30323a?style=for-the-badge&logo=apple" alt="macOS" /></a>
 <a href="https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-windows-x64"><img src="https://img.shields.io/badge/Download-Windows-2876c7?style=for-the-badge" alt="Windows" /></a>
 <a href="https://www.playvcrp.com/connect/"><img src="https://img.shields.io/badge/Open-Mobile-a855f7?style=for-the-badge" alt="Mobile" /></a>
 
 </div>
 
-**Current desktop preview: v0.9.0** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
+**Current macOS preview: v0.10.2; Windows: v0.9.0** The desktop client is free. Choose the package for your computer, or visit the [official Download Centre](https://www.playvcrp.com/downloads) for current availability.
 
 | Platform | Download | Status |
 | :--- | :--- | :--- |
-| macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-arm64/VCRP-Connect-0.9.0-macos-arm64.dmg) · [ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-arm64/VCRP-Connect-0.9.0-macos-arm64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-arm64) | Development preview · non-notarized |
+| macOS · Apple Silicon (M-series) | [DMG](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.10.2-arm64/VCRP-Connect-0.10.2-macos-arm64.dmg) · [ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.10.2-arm64/VCRP-Connect-0.10.2-macos-arm64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.10.2-arm64) | Development preview · non-notarized |
 | Windows · x64 | [Portable ZIP](https://github.com/BeezoH31/vcrp-connect/releases/download/v0.9.0-windows-x64/VCRP-Connect-0.9.0-windows-x64.zip) · [Release notes](https://github.com/BeezoH31/vcrp-connect/releases/tag/v0.9.0-windows-x64) | Development preview · unsigned |
 | macOS · Intel | Not yet published | Planned |
 | iPhone / iPad | [Open Connect Mobile v0.9.0](https://www.playvcrp.com/connect/) | iPhone available · iPad unverified |
@@ -78,7 +91,7 @@ SHA-256 checksum files are included with the [official releases](https://github.
 
 ## Mobile features
 
-- Four-service navigation, including Marketplace.
+- Five-service navigation, including Business Centre and Marketplace.
 - Unified HQ, CAD and Bank notification centre.
 - Automatic background push notifications.
 - Individual service filters and activity counts.
@@ -115,11 +128,11 @@ desktop/windows/      Windows installation and smoke-test tooling
 
 This repository contains the public desktop client and release tooling. The production website code, databases and private infrastructure are managed separately.
 
-## v0.9.0 desktop release source
+## Desktop release source
 
 | Platform | Source |
 | :--- | :--- |
-| macOS | [Apple Silicon source](desktop/releases/v0.9.0/macOS/app) |
+| macOS | [Apple Silicon source](desktop/releases/v0.10.2/macOS/app) |
 | Windows | [Windows x64 source](desktop/releases/v0.9.0/Windows/app) |
 
 Platform-specific application code, branding assets and regression tests.
